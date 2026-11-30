@@ -32,5 +32,17 @@
   },
   "toasts": {
     "label": "Notifications"
+  },
+  "app": {
+    "name": "Base Next.js",
+    "skipToContent": "Aller au contenu"
+  },
+  "theme": {
+    "dark": "Thème sombre"
+  },
+  "locales": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
   }
 }

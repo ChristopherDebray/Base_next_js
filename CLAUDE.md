@@ -25,7 +25,7 @@ Ce projet suit les principes du **Software Craftsmanship** : code propre, testé
 | Framework    | Next.js 16 (App Router), React 19, TypeScript strict                                                 |
 | Style        | Tailwind CSS 4 (CSS-first, tokens dans `globals.css`)                                                |
 | Composants   | Composants maison (HTML natif : `<dialog>`, `<select>`…), `class-variance-authority`, `lucide-react` |
-| i18n         | next-intl (fr par défaut, en)                                                                        |
+| i18n         | next-intl (fr par défaut, en ; langue en cookie, sans préfixe d'URL)                                 |
 | Validation   | zod 4                                                                                                |
 | Tests        | Vitest + Testing Library (jsdom)                                                                     |
 | Qualité      | ESLint 9, Prettier (+ plugin Tailwind), knip                                                         |
@@ -260,6 +260,8 @@ pnpm test:coverage
 | Pagination                                                | `Pagination` — `@/components/molecules`, avec le codec `pageFilter` et `useUrlFilters(schema, { pageKey })`                                                                                                                                                                                                                             |
 | Info-bulle                                                | `Tooltip` — `@/components/molecules` (survol, focus, Escape ; jamais l'attribut `title`)                                                                                                                                                                                                                                                |
 | Notification                                              | `useToast().toast({ message, tone })` — `@/components/organisms` (`ToastProvider` déjà dans le layout ; les erreurs ne se ferment pas seules)                                                                                                                                                                                           |
+| Cadre d'application                                       | `AppShell` (`header`, `sidebar`, lien d'évitement) — `@/components/templates` ; `AppHeader` — `@/components/organisms`                                                                                                                                                                                                                  |
+| Thème sombre / langue                                     | `ThemeToggle`, `LocaleSwitcher` — `@/components/molecules` ; `applyTheme` — `@/lib/utils/theme` ; cookie de langue lu dans `src/i18n/request.ts`                                                                                                                                                                                        |
 | Provider i18n                                             | `IntlProvider` — `@/lib/providers/intl-provider`                                                                                                                                                                                                                                                                                        |
 
 Une nouvelle brique réutilisable ajoutée au projet → l'ajouter à ce tableau dans la même PR.

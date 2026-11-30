@@ -1,9 +1,11 @@
+import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
 
-import { defaultLocale, defaultTimezone } from "./config";
+import { defaultTimezone, LOCALE_COOKIE, localeSchema } from "./config";
 
 export default getRequestConfig(async () => {
-  const locale = defaultLocale;
+  const cookieStore = await cookies();
+  const locale = localeSchema.parse(cookieStore.get(LOCALE_COOKIE)?.value);
 
   return {
     locale,

@@ -102,6 +102,7 @@ Ne créer que les dossiers utiles. Imports internes en relatif.
 - **Tailwind** : tokens sémantiques (`bg-background`, `text-muted-foreground`…), jamais de couleur en dur ; classes composées avec `cn()`, variantes avec `cva`.
 - **Env** : `clientEnv` / `serverEnv` (`@/lib/env`), jamais `process.env` ailleurs. **HTTP** : `request(path, { schema })` (`@/lib/api/http-client`).
 - **Formulaires** : `useZodForm` + `FormField`, sans lib ; exemple dans `src/test/form-integration.test.tsx`.
+- **Langue** en cookie (`NEXT_LOCALE`), donc pages rendues à la demande. **Thème** : classe `.dark` sur `<html>`.
 - **Filtres dans l'URL** : `useUrlFilters(schema)` (`@/lib/hooks/use-url-filters`) sous `<Suspense>`, jamais de `history.replaceState` à la main.
 - Réutiliser avant de recoder : voir le tableau « Briques partagées » de `CLAUDE.md`.
 
