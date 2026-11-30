@@ -88,6 +88,49 @@ Structure interne d'une feature : `<feature>-page.tsx` à la racine, puis `compo
 
 ---
 
+## Qualité de code
+
+- **Responsabilité unique** : un composant rend, un hook porte la logique d'état, un utilitaire calcule. Un fichier qui fait deux de ces choses se découpe.
+- **Ouvert / fermé** : étendre par composition (`children`, slots, variantes `cva`) plutôt qu'en ajoutant des props booléennes (`isCompact`, `withIcon`…).
+- **Interfaces étroites** : un composant reçoit ce qu'il affiche, pas l'objet métier entier s'il n'en lit que deux champs.
+- **Inversion de dépendance** : un composant générique reçoit ses actions et données par props, il ne va pas les chercher.
+- **Early return** : traiter les cas limites d'abord, éviter les `if` imbriqués et les ternaires en cascade.
+- **Fonctions courtes**, noms qui disent l'intention ; au-delà de trois paramètres, passer un objet.
+- **Règle de trois** : dupliquer deux fois est acceptable, on abstrait à la troisième occurrence.
+- **Erreurs jamais avalées** : pas de `catch` vide. On gère, on affiche (`ErrorState`, toast) ou on laisse remonter jusqu'à `error.tsx`.
+- **Commentaires** : ils expliquent le pourquoi (contrainte, contournement), jamais ce que le code dit déjà.
+
+## Règles React
+
+- **Dériver plutôt que synchroniser** : une valeur calculable au rendu ne va ni dans un état ni dans un `useEffect`.
+- `useEffect` sert à se synchroniser avec l'extérieur (DOM, timers, abonnements), pas à réagir à un clic : cette logique va dans le handler.
+- **État au plus près** de son usage ; le remonter seulement quand deux composants en ont besoin. Un filtre à conserver va dans l'URL.
+- **Server components par défaut** ; `"use client"` le plus bas possible dans l'arbre.
+- Pas de `useMemo` / `useCallback` / `memo` sans problème de performance constaté.
+- **Clés de liste stables** (identifiant), jamais l'index d'une liste qui peut changer d'ordre.
+- Ne pas définir un composant à l'intérieur d'un autre.
+
+## Accessibilité et sécurité
+
+- **HTML sémantique d'abord** : `button` pour une action, `a` pour une navigation, `table` pour des données ; ARIA seulement quand le HTML ne suffit pas.
+- Tout est utilisable au clavier, focus visible, un label pour chaque champ, un nom accessible pour chaque bouton icône.
+- L'information ne passe jamais par la couleur seule.
+- **Aucun secret côté client** : tout ce qui est préfixé `NEXT_PUBLIC_` est public.
+- Pas de `dangerouslySetInnerHTML` sur du contenu non maîtrisé.
+- Toute entrée externe (formulaire, URL, cookie, API, env) est validée par zod. Une server action revalide ses arguments.
+- Ne jamais désactiver une règle `jsx-a11y` sans commentaire qui donne l'équivalent accessible.
+
+## Definition of Done
+
+- [ ] Le comportement est couvert par des tests écrits avant le code.
+- [ ] Textes en `fr` et `en`.
+- [ ] `pnpm lint`, `format:check`, `type-check`, `test:run`, `knip` et `build` passent.
+- [ ] Parcours vérifié au clavier et dans le navigateur.
+- [ ] Nouvelle brique partagée ajoutée au tableau de `CLAUDE.md`.
+- [ ] Ni code mort, ni `console.log`, ni `TODO` sans ticket.
+
+---
+
 ## Git
 
 ### Branches
