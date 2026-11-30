@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { getLocale, getMessages } from "next-intl/server";
 
+import { ToastProvider } from "@/components/organisms";
 import { IntlProvider } from "@/lib/providers/intl-provider";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -29,7 +30,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <IntlProvider messages={messages} locale={locale as "fr" | "en"}>
-          {children}
+          <ToastProvider>{children}</ToastProvider>
         </IntlProvider>
       </body>
     </html>

@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@/components/atoms";
-import { ConfirmDialog, SearchInput } from "@/components/molecules";
-import { PageHeader } from "@/components/organisms";
+import { ConfirmDialog, Pagination, SearchInput } from "@/components/molecules";
+import { PageHeader, useToast } from "@/components/organisms";
 import { PageTemplate } from "@/components/templates";
 
 import { ItemsTable } from "./components/items-table";
@@ -23,6 +23,7 @@ export function HomePage() {
   const [itemToDelete, setItemToDelete] = useState<Item | null>(null);
 
   const view = useItemsView(items);
+  const { toast } = useToast();
 
   const confirmDelete = () => {
     if (!itemToDelete) return;
@@ -30,6 +31,10 @@ export function HomePage() {
       current.filter((item) => item.id !== itemToDelete.id),
     );
     setItemToDelete(null);
+    toast({
+      message: t("delete.success", { name: itemToDelete.name }),
+      tone: "success",
+    });
   };
 
   return (
@@ -69,6 +74,11 @@ export function HomePage() {
         direction={view.direction}
         onSort={view.toggleSort}
         onDelete={setItemToDelete}
+      />
+      <Pagination
+        page={view.page}
+        pageCount={view.pageCount}
+        onPageChange={view.setPage}
       />
       <ConfirmDialog
         open={itemToDelete !== null}

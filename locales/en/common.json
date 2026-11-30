@@ -3,7 +3,8 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "delete": "Delete",
-    "retry": "Retry"
+    "retry": "Retry",
+    "close": "Close"
   },
   "search": {
     "placeholder": "Search…"
@@ -22,5 +23,14 @@
     "invalid": "The value is invalid.",
     "required": "This field is required.",
     "email": "Enter a valid email address."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "position": "Page {page} of {pageCount}"
+  },
+  "toasts": {
+    "label": "Notifications"
   }
 }

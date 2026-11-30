@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ToastProvider } from "@/components/organisms";
 import { renderWithIntl } from "@/test/render-with-intl";
 
 import { HomePage } from "./home-page";
@@ -12,22 +13,29 @@ vi.mock("next/navigation", () => ({
 
 const bodyRows = () => screen.getAllByRole("row").slice(1);
 
+const renderPage = () =>
+  renderWithIntl(
+    <ToastProvider>
+      <HomePage />
+    </ToastProvider>,
+  );
+
 describe("HomePage", () => {
   beforeEach(() => {
     window.history.replaceState({}, "", "/");
   });
 
-  it("affiche le titre et tous les éléments de démonstration", () => {
-    renderWithIntl(<HomePage />);
+  it("affiche le titre et la première page d'éléments", () => {
+    renderPage();
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Base Next.js" }),
     ).toBeInTheDocument();
-    expect(bodyRows()).toHaveLength(3);
+    expect(bodyRows()).toHaveLength(5);
   });
 
   it("filtre la liste selon la recherche et la conserve dans l'URL", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
 
     await userEvent.type(
       screen.getByRole("searchbox", { name: "Rechercher un élément" }),
@@ -39,7 +47,7 @@ describe("HomePage", () => {
   });
 
   it("affiche le message vide quand rien ne correspond", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
 
     await userEvent.type(screen.getByRole("searchbox"), "zzz");
 
@@ -49,7 +57,7 @@ describe("HomePage", () => {
   });
 
   it("filtre par statut", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
 
     await userEvent.click(screen.getByRole("button", { name: "Archivé" }));
 
@@ -61,16 +69,16 @@ describe("HomePage", () => {
   });
 
   it("inverse le tri au clic sur l'en-tête Nom", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
     expect(bodyRows()[0]).toHaveTextContent("Baleine");
 
     await userEvent.click(screen.getByRole("button", { name: "Nom" }));
 
-    expect(bodyRows()[0]).toHaveTextContent("Éléphant");
+    expect(bodyRows()[0]).toHaveTextContent("Koala");
   });
 
   it("supprime un élément après confirmation", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
 
     await userEvent.click(
       within(bodyRows()[0] as HTMLElement).getByRole("button", {
@@ -79,11 +87,21 @@ describe("HomePage", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Confirmer" }));
 
+    expect(screen.queryByText("Baleine")).not.toBeInTheDocument();
+    expect(screen.getByText("« Baleine » a été supprimé.")).toBeInTheDocument();
+  });
+
+  it("change de page et la conserve dans l'URL", async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole("button", { name: "Suivant" }));
+
     expect(bodyRows()).toHaveLength(2);
+    expect(window.location.search).toContain("page=2");
   });
 
   it("conserve l'élément quand la suppression est annulée", async () => {
-    renderWithIntl(<HomePage />);
+    renderPage();
 
     await userEvent.click(
       within(bodyRows()[0] as HTMLElement).getByRole("button", {
@@ -92,6 +110,7 @@ describe("HomePage", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Annuler" }));
 
-    expect(bodyRows()).toHaveLength(3);
+    expect(bodyRows()).toHaveLength(5);
+    expect(screen.getByText("Baleine")).toBeInTheDocument();
   });
 });

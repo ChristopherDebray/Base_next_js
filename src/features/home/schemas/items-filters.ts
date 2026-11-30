@@ -1,15 +1,16 @@
 import { z } from "zod";
 
-import { textFilter } from "@/lib/utils/url-filter-codecs";
+import { pageFilter, textFilter } from "@/lib/utils/url-filter-codecs";
 
 import { itemStatusSchema } from "./item-schema";
 
-/** Filtres de la page, conservés dans l'URL (`?q=…&status=…&sort=…&dir=…`). */
+/** Filtres de la page, conservés dans l'URL (`?q=…&status=…&sort=…&dir=…&page=…`). */
 export const itemsFilterSchema = {
   q: textFilter(),
   status: textFilter(),
   sort: textFilter("name"),
   dir: textFilter("asc"),
+  page: pageFilter(),
 };
 
 export const sortColumnSchema = z.enum(["name", "status"]).catch("name");

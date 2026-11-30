@@ -23,6 +23,7 @@
   },
   "delete": {
     "title": "Supprimer « {name} » ?",
-    "description": "Cette action est irréversible."
+    "description": "Cette action est irréversible.",
+    "success": "« {name} » a été supprimé."
   }
 }

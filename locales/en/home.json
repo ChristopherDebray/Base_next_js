@@ -23,6 +23,7 @@
   },
   "delete": {
     "title": "Delete \"{name}\"?",
-    "description": "This action cannot be undone."
+    "description": "This action cannot be undone.",
+    "success": "\"{name}\" was deleted."
   }
 }

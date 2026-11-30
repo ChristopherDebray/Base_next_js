@@ -87,6 +87,40 @@ describe("useItemsView", () => {
     expect(idsOf(result.current.visibleItems)).toEqual(["2"]);
   });
 
+  const manyItems: Item[] = Array.from({ length: 7 }, (_, index) => ({
+    id: String(index),
+    name: `Item ${index}`,
+    description: null,
+    status: "active",
+  }));
+
+  it("découpe la liste en pages de 5", () => {
+    const { result } = renderHook(() => useItemsView(manyItems));
+
+    expect(result.current.pageCount).toBe(2);
+    expect(result.current.visibleItems).toHaveLength(5);
+
+    act(() => result.current.setPage(2));
+
+    expect(idsOf(result.current.visibleItems)).toEqual(["5", "6"]);
+  });
+
+  it("revient en page 1 quand un filtre change", () => {
+    mockQuery = "page=2";
+    const { result } = renderHook(() => useItemsView(manyItems));
+
+    act(() => result.current.setStatusFilter("active"));
+
+    expect(result.current.page).toBe(1);
+  });
+
+  it("ramène une page hors limites à la dernière page", () => {
+    mockQuery = "page=99";
+    const { result } = renderHook(() => useItemsView(manyItems));
+
+    expect(result.current.page).toBe(2);
+  });
+
   it("ignore les valeurs d'URL invalides", () => {
     mockQuery = "sort=hack&dir=sideways&status=deleted";
     const { result } = renderHook(() => useItemsView(items));

@@ -16,17 +16,20 @@ import {
 } from "../schemas/items-filters";
 
 const SEARCH_DEBOUNCE_MS = 200;
+const PAGE_SIZE = 5;
 
-/** Recherche, filtre de statut et tri de la liste, tous conservés dans l'URL. */
+/** Recherche, filtre de statut, tri et pagination de la liste, conservés dans l'URL. */
 export function useItemsView(items: Item[]) {
-  const { values, setValue, setValues } = useUrlFilters(itemsFilterSchema);
+  const { values, setValue, setValues } = useUrlFilters(itemsFilterSchema, {
+    pageKey: "page",
+  });
 
   const sortColumn = sortColumnSchema.parse(values.sort);
   const direction = sortDirectionSchema.parse(values.dir);
   const statusFilter = statusFilterSchema.parse(values.status);
   const debouncedSearch = useDebouncedValue(values.q, SEARCH_DEBOUNCE_MS);
 
-  const visibleItems = useMemo(() => {
+  const matchingItems = useMemo(() => {
     const filtered = items.filter(
       (item) =>
         (statusFilter === "" || item.status === statusFilter) &&
@@ -37,6 +40,14 @@ export function useItemsView(items: Item[]) {
     );
     return direction === "asc" ? sorted : sorted.reverse();
   }, [items, debouncedSearch, statusFilter, sortColumn, direction]);
+
+  const pageCount = Math.max(1, Math.ceil(matchingItems.length / PAGE_SIZE));
+  // Borné au rendu : une suppression ou une URL périmée peut viser une page vide.
+  const page = Math.min(values.page, pageCount);
+  const visibleItems = matchingItems.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
 
   const toggleSort = (column: SortColumn) => {
     if (column === sortColumn) {
@@ -56,5 +67,8 @@ export function useItemsView(items: Item[]) {
     direction,
     toggleSort,
     visibleItems,
+    page,
+    pageCount,
+    setPage: (nextPage: number) => setValue("page", nextPage),
   };
 }

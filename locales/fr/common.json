@@ -3,7 +3,8 @@
     "cancel": "Annuler",
     "confirm": "Confirmer",
     "delete": "Supprimer",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "close": "Fermer"
   },
   "search": {
     "placeholder": "Rechercher…"
@@ -22,5 +23,14 @@
     "invalid": "La valeur saisie est invalide.",
     "required": "Ce champ est obligatoire.",
     "email": "Saisissez une adresse e-mail valide."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "position": "Page {page} sur {pageCount}"
+  },
+  "toasts": {
+    "label": "Notifications"
   }
 }
