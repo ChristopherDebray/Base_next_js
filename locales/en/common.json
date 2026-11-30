@@ -17,5 +17,10 @@
     "title": "Page not found",
     "description": "This page does not exist or has moved.",
     "backHome": "Back to home"
+  },
+  "validation": {
+    "invalid": "The value is invalid.",
+    "required": "This field is required.",
+    "email": "Enter a valid email address."
   }
 }
