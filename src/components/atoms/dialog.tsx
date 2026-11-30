@@ -40,6 +40,8 @@ export function Dialog({
   }, [open]);
 
   return (
+    // Le clic sur le fond a déjà son équivalent clavier : Escape, géré par <dialog>.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={dialogRef}
       role={role}

@@ -2,6 +2,9 @@
   "name": "base-next-setup",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "next dev --turbo --port 3000",
     "build": "next build",
@@ -41,7 +44,9 @@
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "jsdom": "^26.1.0",
     "knip": "^6.46.1",

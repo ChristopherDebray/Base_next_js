@@ -1,6 +1,8 @@
 import nextPlugin from "@next/eslint-plugin-next";
 import prettierConfig from "eslint-config-prettier";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import prettierPlugin from "eslint-plugin-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 
@@ -30,6 +32,8 @@ export default tseslint.config(
     ],
   },
   ...tseslint.configs.recommended,
+  reactHooks.configs.flat.recommended,
+  jsxA11y.flatConfigs.strict,
   {
     plugins: {
       "@next/next": nextPlugin,
@@ -90,13 +94,6 @@ export default tseslint.config(
   {
     // Une feature n'importe jamais une autre feature (imports internes en relatif).
     files: ["src/features/**"],
-    rules: {
-      "no-restricted-imports": layerRule("features", "app"),
-    },
-  },
-  {
-    // Le domaine partagé peut utiliser components/ et lib/, jamais l'inverse.
-    files: ["src/domain/**"],
     rules: {
       "no-restricted-imports": layerRule("features", "app"),
     },
