@@ -26,7 +26,7 @@ Ce projet suit les principes du **Software Craftsmanship** : code propre, testé
 | Style        | Tailwind CSS 4 (CSS-first, tokens dans `globals.css`)                                                |
 | Composants   | Composants maison (HTML natif : `<dialog>`, `<select>`…), `class-variance-authority`, `lucide-react` |
 | i18n         | next-intl (fr par défaut, en ; langue en cookie, sans préfixe d'URL)                                 |
-| Validation   | zod 4                                                                                                |
+| Validation   | zod 4 (+ `server-only` pour isoler le code serveur)                                                  |
 | Tests        | Vitest + Testing Library (jsdom)                                                                     |
 | Qualité      | ESLint 9, Prettier (+ plugin Tailwind), knip                                                         |
 | Gestionnaire | pnpm                                                                                                 |
@@ -47,7 +47,7 @@ src/
 │   └── templates/        # Squelettes de page, sans donnée : PageTemplate
 ├── domain/<entité>/      # Métier partagé entre features : enums, schémas zod de base, types, composants métier (créé au premier partage)
 ├── features/<feature>/   # Code métier d'une page : <feature>-page.tsx + components/, hooks/, schemas/, data/
-├── lib/                  # utils/, hooks/, providers/ — agnostiques de l'UI
+├── lib/                  # utils/, hooks/, providers/, env/, api/, config/ — agnostiques de l'UI
 ├── i18n/                 # Config next-intl (config.ts, request.ts, global.ts typé)
 └── test/                 # Helpers de test (renderWithIntl)
 locales/{fr,en}/          # JSON par namespace + index.ts

@@ -48,7 +48,7 @@ src/
 │   └── templates/        # Squelettes de page, sans donnée : PageTemplate
 ├── domain/<entité>/      # Métier partagé entre features : enums, schémas zod de base, types, composants métier
 ├── features/<feature>/   # Code métier d'une page
-├── lib/                  # utils/, hooks/, providers/ — agnostiques de l'UI
+├── lib/                  # utils/, hooks/, providers/, env/, api/, config/ — agnostiques de l'UI
 ├── i18n/                 # Config next-intl
 └── test/                 # Helpers de test (renderWithIntl)
 locales/{fr,en}/          # JSON par namespace

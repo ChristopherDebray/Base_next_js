@@ -15,7 +15,8 @@ export function Switch({
       type="checkbox"
       role="switch"
       className={cn(
-        "relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-input transition-colors before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-background before:shadow before:transition-transform checked:bg-primary checked:before:translate-x-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        // Le curseur est un fond : Firefox ignore `::before` sur un `<input>`.
+        "h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-input bg-[radial-gradient(circle,var(--background)_0_9px,transparent_10px)] bg-size-[1.5rem_1.5rem] bg-left bg-no-repeat transition-[background-color,background-position] checked:bg-primary checked:bg-right focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
