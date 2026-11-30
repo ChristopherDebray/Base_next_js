@@ -3,6 +3,8 @@ export { Button } from "./button";
 export { Dialog } from "./dialog";
 export { Input } from "./input";
 export { Placeholder, ValueOrPlaceholder } from "./placeholder";
+export { Skeleton } from "./skeleton";
+export { Spinner } from "./spinner";
 export {
   Table,
   TableBody,

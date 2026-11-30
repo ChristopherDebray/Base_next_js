@@ -2,9 +2,20 @@
   "actions": {
     "cancel": "Annuler",
     "confirm": "Confirmer",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "retry": "Réessayer"
   },
   "search": {
     "placeholder": "Rechercher…"
+  },
+  "states": {
+    "loading": "Chargement…",
+    "errorTitle": "Une erreur est survenue",
+    "errorDescription": "Réessayez dans un instant."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Cette page n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
   }
 }

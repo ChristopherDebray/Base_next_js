@@ -15,7 +15,11 @@ import {
   Text,
   ValueOrPlaceholder,
 } from "@/components/atoms";
-import { SortableTableHead, type SortDirection } from "@/components/molecules";
+import {
+  EmptyState,
+  SortableTableHead,
+  type SortDirection,
+} from "@/components/molecules";
 
 import type { Item } from "../schemas/item-schema";
 import type { SortColumn } from "../schemas/items-filters";
@@ -69,9 +73,7 @@ export function ItemsTable({
         {items.length === 0 ? (
           <TableRow>
             <TableCell colSpan={COLUMN_COUNT}>
-              <Text tone="muted" role="status">
-                {t("empty")}
-              </Text>
+              <EmptyState title={t("empty")} />
             </TableCell>
           </TableRow>
         ) : (
