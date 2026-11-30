@@ -1,6 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["locales/*/index.ts", "src/i18n/global.ts"],
+  "entry": [
+    "locales/*/index.ts",
+    "src/i18n/global.ts",
+    "src/lib/api/http-client.ts",
+    "src/lib/env/server-env.ts"
+  ],
   "ignoreIssues": {
     "src/components/atoms/index.ts": ["exports"],
     "src/lib/utils/url-filter-codecs.ts": ["exports"],
