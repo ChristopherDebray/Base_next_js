@@ -1,0 +1,10 @@
+{
+  "actions": {
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer"
+  },
+  "search": {
+    "placeholder": "Rechercher…"
+  }
+}

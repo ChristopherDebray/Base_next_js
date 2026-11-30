@@ -1,0 +1,28 @@
+{
+  "title": "Base Next.js",
+  "description": "Page de démonstration de l'architecture Atomic Design.",
+  "search": {
+    "label": "Rechercher un élément"
+  },
+  "filters": {
+    "label": "Filtrer par statut",
+    "all": "Tous"
+  },
+  "table": {
+    "columns": {
+      "name": "Nom",
+      "description": "Description",
+      "status": "Statut",
+      "actions": "Actions"
+    }
+  },
+  "empty": "Aucun élément ne correspond à la recherche.",
+  "status": {
+    "active": "Actif",
+    "archived": "Archivé"
+  },
+  "delete": {
+    "title": "Supprimer « {name} » ?",
+    "description": "Cette action est irréversible."
+  }
+}

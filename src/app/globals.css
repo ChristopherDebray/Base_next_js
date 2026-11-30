@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #1d1d1e;
+  --card: #ffffff;
+  --card-foreground: #1d1d1e;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1e;
+  --primary: #1d1d1e;
+  --primary-foreground: #fafafb;
+  --secondary: #f5f5f6;
+  --secondary-foreground: #1d1d1e;
+  --muted: #f5f5f6;
+  --muted-foreground: #5e5e5f;
+  --accent: #ececed;
+  --accent-foreground: #1d1d1e;
+  --destructive: #d5394a;
+  --success: #16a34a;
+  --warning: #ea580c;
+  --border: #e5e5e5;
+  --input: #dcdcdd;
+  --ring: #8888ff;
+}
+
+.dark {
+  --background: #1d1d1e;
+  --foreground: #fafafb;
+  --card: #383839;
+  --card-foreground: #fafafb;
+  --popover: #383839;
+  --popover-foreground: #fafafb;
+  --primary: #fafafb;
+  --primary-foreground: #1d1d1e;
+  --secondary: #4f4f50;
+  --secondary-foreground: #f5f5f6;
+  --muted: #4f4f50;
+  --muted-foreground: #b3b3b4;
+  --accent: #4f4f50;
+  --accent-foreground: #f5f5f6;
+  --destructive: #ec5962;
+  --success: #4ade80;
+  --warning: #fb923c;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #a3a3ff;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Bloque le scroll de la page derrière une modal <dialog> ouverte. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

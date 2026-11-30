@@ -1,0 +1,28 @@
+{
+  "title": "Next.js base",
+  "description": "Atomic Design architecture demo page.",
+  "search": {
+    "label": "Search an item"
+  },
+  "filters": {
+    "label": "Filter by status",
+    "all": "All"
+  },
+  "table": {
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "empty": "No item matches the search.",
+  "status": {
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "delete": {
+    "title": "Delete \"{name}\"?",
+    "description": "This action cannot be undone."
+  }
+}
