@@ -23,6 +23,13 @@ pnpm lint && pnpm format:check && pnpm type-check && pnpm test:run && pnpm knip
 
 Corriger : `pnpm lint:fix` et `pnpm format`. Le lint doit être à zéro erreur à la fin de chaque tâche.
 
+### Docker
+
+```bash
+docker build --build-arg NEXT_PUBLIC_APP_URL=http://localhost:3000 --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 -t app .
+docker run --rm -p 3000:3000 app     # sonde : GET /health
+```
+
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript strict · Tailwind CSS 4 (tokens dans `globals.css`) · next-intl (`fr` par défaut, `en`) · zod 4 · Vitest + Testing Library · ESLint 9, Prettier, knip · pnpm.

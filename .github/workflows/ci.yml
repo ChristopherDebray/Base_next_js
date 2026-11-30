@@ -113,3 +113,15 @@ jobs:
         uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: high
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: >
+          docker build
+          --build-arg NEXT_PUBLIC_APP_URL
+          --build-arg NEXT_PUBLIC_API_URL
+          .

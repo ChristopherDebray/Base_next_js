@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.claude
+.vscode
+coverage
+node_modules
+.env
+.env*.local
+*.md
+Dockerfile
