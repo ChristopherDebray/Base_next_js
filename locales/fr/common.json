@@ -44,5 +44,10 @@
     "label": "Langue",
     "fr": "Français",
     "en": "English"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "demo": "Démo",
+    "components": "Composants"
   }
 }

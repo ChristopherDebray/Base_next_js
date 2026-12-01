@@ -30,6 +30,86 @@ docker build --build-arg NEXT_PUBLIC_APP_URL=http://localhost:3000 --build-arg N
 docker run --rm -p 3000:3000 app     # sonde : GET /health
 ```
 
+## Pages
+
+| URL         | Contenu                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `/`         | Démo d'une feature métier : recherche, filtres dans l'URL, tri, pagination, suppression |
+| `/showcase` | Tous les composants en action (bases, formulaires, retours, données)                    |
+| `/health`   | Sonde de disponibilité                                                                  |
+
+## Composants
+
+| Niveau   | Composant                              | Rôle                                         |
+| -------- | -------------------------------------- | -------------------------------------------- |
+| atom     | `Text`                                 | Typographie : `variant`, `tone`, `as`        |
+| atom     | `Button`                               | Variantes, tailles, `iconLeft` / `iconRight` |
+| atom     | `Badge`                                | Étiquette d'état                             |
+| atom     | `Card`                                 | Bloc encadré                                 |
+| atom     | `Dialog`                               | Modal sur `<dialog>` natif                   |
+| atom     | `Input`, `Textarea`, `Select`          | Champs de saisie natifs                      |
+| atom     | `Checkbox`, `Radio`, `Switch`, `Label` | Contrôles de choix et libellé                |
+| atom     | `Table` et sous-composants             | Tableau                                      |
+| atom     | `Spinner`, `Skeleton`                  | Chargement                                   |
+| atom     | `Placeholder`, `ValueOrPlaceholder`    | Valeur absente                               |
+| molecule | `FormField`                            | Label, aide, erreur et attributs ARIA        |
+| molecule | `RadioGroup`                           | Groupe de radios dans un `fieldset`          |
+| molecule | `SearchInput`                          | Champ de recherche avec icône                |
+| molecule | `SortableTableHead`                    | En-tête triable (`aria-sort`)                |
+| molecule | `Pagination`                           | Navigation entre pages                       |
+| molecule | `Tabs`                                 | Onglets avec navigation clavier              |
+| molecule | `Tooltip`                              | Info-bulle (survol, focus, Escape)           |
+| molecule | `ConfirmDialog`                        | Confirmation d'action destructive            |
+| molecule | `EmptyState`, `ErrorState`             | Liste vide, erreur avec relance              |
+| molecule | `ThemeToggle`, `LocaleSwitcher`        | Thème sombre, langue                         |
+| organism | `AppHeader`, `PageHeader`              | En-tête d'application, en-tête de page       |
+| organism | `ToastProvider`, `useToast`            | Notifications                                |
+| template | `AppShell`, `PageTemplate`             | Cadre d'application, squelette de page       |
+
+## Hooks et utilitaires
+
+| Brique                                      | Rôle                                           |
+| ------------------------------------------- | ---------------------------------------------- |
+| `useZodForm`, `useValidationMessage`        | Formulaire validé par zod, erreurs traduites   |
+| `useUrlFilters` + codecs                    | Filtres conservés dans l'URL                   |
+| `useDebouncedValue`                         | Saisie debouncée                               |
+| `request`, `ApiError`                       | Client HTTP typé, réponses validées            |
+| `clientEnv`, `serverEnv`                    | Variables d'environnement validées             |
+| `formatDate`, `formatDateOnly`, `ensureUtc` | Dates sans décalage de fuseau                  |
+| `matchesSearch`                             | Recherche insensible aux accents et à la casse |
+| `PLACEHOLDER`, `orPlaceholder`              | Valeur absente hors JSX                        |
+| `readFormData`, `checkboxField`             | Lecture d'un `FormData`                        |
+| `applyTheme`, `securityHeaders`, `cn`       | Thème, en-têtes de sécurité, classes           |
+
+## Outillage
+
+| Outil                    | Rôle                                           | Commande / fichier      |
+| ------------------------ | ---------------------------------------------- | ----------------------- |
+| ESLint                   | Lint, architecture, `react-hooks`, `jsx-a11y`  | `pnpm lint`             |
+| Prettier                 | Format et tri des classes Tailwind             | `pnpm format:check`     |
+| TypeScript               | Typage strict                                  | `pnpm type-check`       |
+| Vitest + Testing Library | Tests                                          | `pnpm test:run`         |
+| Couverture               | Rapport de couverture                          | `pnpm test:coverage`    |
+| knip                     | Code et dépendances inutilisés                 | `pnpm knip`             |
+| next-intl                | Traductions `fr` / `en`, parité testée         | `locales/`, `src/i18n/` |
+| Docker                   | Image de production non root, avec healthcheck | `Dockerfile`            |
+| Claude Code              | Règles et skills (`tdd-cycle`, `pre-push`…)    | `CLAUDE.md`, `.claude/` |
+
+## CI/CD
+
+| Workflow / job      | Vérifie                                                                      | Déclenchement                    |
+| ------------------- | ---------------------------------------------------------------------------- | -------------------------------- |
+| CI · `quality`      | Lint, format, types                                                          | push et PR sur `main`, `develop` |
+| CI · `architecture` | Code mort (knip)                                                             | idem                             |
+| CI · `test`         | Tests                                                                        | idem                             |
+| CI · `build`        | Build Next.js                                                                | idem                             |
+| CI · `docker`       | Construction de l'image                                                      | idem                             |
+| CI · `security`     | Audit des dépendances de prod, secrets (gitleaks), dépendances ajoutées (PR) | idem                             |
+| CodeQL              | Analyse statique de sécurité                                                 | push, PR, chaque lundi           |
+| Dependabot          | Mises à jour npm et GitHub Actions                                           | chaque semaine                   |
+
+Aucun déploiement n'est configuré : à ajouter selon l'hébergeur. Pour bloquer les merges, rendre ces checks obligatoires dans la protection de branche.
+
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript strict · Tailwind CSS 4 (tokens dans `globals.css`) · next-intl (`fr` par défaut, `en`) · zod 4 · Vitest + Testing Library · ESLint 9, Prettier, knip · pnpm.
@@ -42,10 +122,10 @@ Les composants sont faits à la main avec le HTML natif (`<dialog>`, `<select>`�
 src/
 ├── app/                  # Routing Next uniquement (layout, page) — aucune logique
 ├── components/
-│   ├── atoms/            # Briques indivisibles : Text, Button, Badge, Input, Table…
-│   ├── molecules/        # Atomes composés : SearchInput, ConfirmDialog, SortableTableHead
-│   ├── organisms/        # Blocs autonomes : PageHeader
-│   └── templates/        # Squelettes de page, sans donnée : PageTemplate
+│   ├── atoms/            # Briques indivisibles
+│   ├── molecules/        # Atomes composés
+│   ├── organisms/        # Blocs autonomes
+│   └── templates/        # Squelettes de page, sans donnée
 ├── domain/<entité>/      # Métier partagé entre features : enums, schémas zod de base, types, composants métier
 ├── features/<feature>/   # Code métier d'une page
 ├── lib/                  # utils/, hooks/, providers/, env/, api/, config/ — agnostiques de l'UI
@@ -103,7 +183,7 @@ Ne créer que les dossiers utiles. Imports internes en relatif.
 - **TDD**, baby steps, tout nouveau composant/hook/utilitaire est livré avec ses tests (`describe("<Nom>")` / `it("<quoi> <contexte> <résultat>")`).
 - **TypeScript** : pas de `any`, pas de variables d'1-2 lettres.
 - **i18n obligatoire** : aucune chaîne en dur, tout passe par `useTranslations` ; `locales/fr` et `locales/en` ont les mêmes clés (test de parité).
-- **Valeur absente** : jamais `"—"` en dur → `PLACEHOLDER`, `orPlaceholder`, `<Placeholder />`, `<ValueOrPlaceholder>` (`@/lib/utils/placeholder`, `@/components/atoms`).
+- **Valeur absente** : jamais le caractère en dur → `PLACEHOLDER`, `orPlaceholder`, `<Placeholder />`, `<ValueOrPlaceholder>` (`@/lib/utils/placeholder`, `@/components/atoms`).
 - **Dates** : toujours `ensureUtc(date)` / `formatDate` / `formatDateOnly` (`@/lib/utils/date-format`), jamais `new Date(someApiDate)`.
 - **Typographie** : toujours `<Text variant tone as>` (`@/components/atoms`), jamais de classes Tailwind de texte en direct.
 - **Tailwind** : tokens sémantiques (`bg-background`, `text-muted-foreground`…), jamais de couleur en dur ; classes composées avec `cn()`, variantes avec `cva`.
@@ -111,7 +191,7 @@ Ne créer que les dossiers utiles. Imports internes en relatif.
 - **Formulaires** : `useZodForm` + `FormField`, sans lib ; exemple dans `src/test/form-integration.test.tsx`.
 - **Langue** en cookie (`NEXT_LOCALE`), donc pages rendues à la demande. **Thème** : classe `.dark` sur `<html>`.
 - **Filtres dans l'URL** : `useUrlFilters(schema)` (`@/lib/hooks/use-url-filters`) sous `<Suspense>`, jamais de `history.replaceState` à la main.
-- Réutiliser avant de recoder : voir le tableau « Briques partagées » de `CLAUDE.md`.
+- Réutiliser avant de recoder : tableaux ci-dessus, détail dans « Briques partagées » de `CLAUDE.md`. Toute nouvelle brique s'ajoute aux deux.
 
 ## Qualité de code
 
@@ -162,4 +242,4 @@ Branches `main` (prod) ← `develop` ← `feature/…`, `fix/…`, `chore/…`, 
 
 ## Réutiliser la base
 
-Copier le dossier, renommer dans `package.json`, remplacer `src/features/home` par ses propres features. La page de démo (`src/features/home`) montre recherche debouncée, tri, modal de confirmation, données validées par zod, textes `fr`/`en`.
+Copier le dossier, renommer dans `package.json`, remplacer `src/features/home` et `src/features/showcase` (avec leurs routes et traductions) par ses propres features. La page de démo (`src/features/home`) montre recherche debouncée, tri, modal de confirmation, données validées par zod, textes `fr`/`en`.

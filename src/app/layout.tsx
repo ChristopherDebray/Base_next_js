@@ -2,8 +2,10 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
+import { Text } from "@/components/atoms";
 import { LocaleSwitcher, ThemeToggle } from "@/components/molecules";
 import { AppHeader, ToastProvider } from "@/components/organisms";
 import { AppShell } from "@/components/templates";
@@ -29,6 +31,7 @@ export default async function RootLayout({
   const locale = await getLocale();
   const messages = await getMessages();
   const t = await getTranslations("common.app");
+  const tNav = await getTranslations("common.nav");
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -48,6 +51,18 @@ export default async function RootLayout({
                   title={t("name")}
                   actions={
                     <>
+                      <nav aria-label={tNav("label")} className="flex gap-3">
+                        <Link href="/">
+                          <Text as="span" variant="label">
+                            {tNav("demo")}
+                          </Text>
+                        </Link>
+                        <Link href="/showcase">
+                          <Text as="span" variant="label">
+                            {tNav("components")}
+                          </Text>
+                        </Link>
+                      </nav>
                       <LocaleSwitcher onChange={setLocale} />
                       <ThemeToggle />
                     </>

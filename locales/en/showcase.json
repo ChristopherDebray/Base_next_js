@@ -1,0 +1,76 @@
+{
+  "title": "Components",
+  "description": "Every building block, in action.",
+  "tabs": {
+    "label": "Component families",
+    "basics": "Basics",
+    "forms": "Forms",
+    "feedback": "Feedback",
+    "data": "Data"
+  },
+  "basics": {
+    "typography": "Typography",
+    "sample": "Text in {variant} variant",
+    "buttons": "Buttons",
+    "iconLeft": "Left icon",
+    "iconRight": "Right icon",
+    "disabled": "Disabled",
+    "badges": "Badges",
+    "misc": "Tooltip and missing value",
+    "tooltip": "Shown on hover and keyboard focus.",
+    "help": "Help",
+    "emptyValue": "Missing value:"
+  },
+  "forms": {
+    "title": "Form validated with zod",
+    "name": "Name",
+    "email": "Email",
+    "emailHint": "Never shared.",
+    "country": "Country",
+    "countries": {
+      "fr": "France",
+      "be": "Belgium",
+      "ch": "Switzerland"
+    },
+    "plan": "Plan",
+    "plans": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "message": "Message",
+    "newsletter": "Receive the newsletter",
+    "terms": "I accept the terms",
+    "submit": "Subscribe",
+    "success": "Subscription from {name} received."
+  },
+  "feedback": {
+    "loading": "Loading",
+    "toasts": "Notifications",
+    "tones": {
+      "default": "Neutral",
+      "success": "Success",
+      "danger": "Error"
+    },
+    "messages": {
+      "default": "Information saved.",
+      "success": "Action succeeded.",
+      "danger": "Action failed."
+    },
+    "dialogs": "Dialogs",
+    "openDialog": "Open dialog",
+    "openConfirm": "Ask for confirmation",
+    "dialogTitle": "Simple dialog",
+    "dialogBody": "Escape or a backdrop click closes it.",
+    "confirmTitle": "Confirm the action?",
+    "confirmBody": "A backdrop click does not close this dialog.",
+    "states": "Empty and error states",
+    "emptyTitle": "No result",
+    "emptyBody": "Change your search."
+  },
+  "data": {
+    "title": "Search, sort and pagination",
+    "search": "Search a member",
+    "name": "Name",
+    "joinedAt": "Joined"
+  }
+}

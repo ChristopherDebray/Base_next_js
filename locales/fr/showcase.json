@@ -1,0 +1,76 @@
+{
+  "title": "Composants",
+  "description": "Toutes les briques de la base, en action.",
+  "tabs": {
+    "label": "Familles de composants",
+    "basics": "Bases",
+    "forms": "Formulaires",
+    "feedback": "Retours",
+    "data": "Données"
+  },
+  "basics": {
+    "typography": "Typographie",
+    "sample": "Texte en variante {variant}",
+    "buttons": "Boutons",
+    "iconLeft": "Icône à gauche",
+    "iconRight": "Icône à droite",
+    "disabled": "Désactivé",
+    "badges": "Badges",
+    "misc": "Info-bulle et valeur absente",
+    "tooltip": "Visible au survol et au clavier.",
+    "help": "Aide",
+    "emptyValue": "Valeur absente :"
+  },
+  "forms": {
+    "title": "Formulaire validé par zod",
+    "name": "Nom",
+    "email": "E-mail",
+    "emailHint": "Jamais partagé.",
+    "country": "Pays",
+    "countries": {
+      "fr": "France",
+      "be": "Belgique",
+      "ch": "Suisse"
+    },
+    "plan": "Formule",
+    "plans": {
+      "monthly": "Mensuelle",
+      "yearly": "Annuelle"
+    },
+    "message": "Message",
+    "newsletter": "Recevoir la newsletter",
+    "terms": "J'accepte les conditions",
+    "submit": "S'inscrire",
+    "success": "Inscription de {name} reçue."
+  },
+  "feedback": {
+    "loading": "Chargement",
+    "toasts": "Notifications",
+    "tones": {
+      "default": "Neutre",
+      "success": "Succès",
+      "danger": "Erreur"
+    },
+    "messages": {
+      "default": "Information enregistrée.",
+      "success": "Action réussie.",
+      "danger": "Action impossible."
+    },
+    "dialogs": "Modales",
+    "openDialog": "Ouvrir la modal",
+    "openConfirm": "Demander confirmation",
+    "dialogTitle": "Modal simple",
+    "dialogBody": "Échap ou un clic sur le fond la ferme.",
+    "confirmTitle": "Confirmer l'action ?",
+    "confirmBody": "Un clic sur le fond ne ferme pas cette modal.",
+    "states": "États vide et erreur",
+    "emptyTitle": "Aucun résultat",
+    "emptyBody": "Modifiez votre recherche."
+  },
+  "data": {
+    "title": "Recherche, tri et pagination",
+    "search": "Rechercher un membre",
+    "name": "Nom",
+    "joinedAt": "Inscription"
+  }
+}

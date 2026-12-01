@@ -4,14 +4,11 @@
     "locales/*/index.ts",
     "src/i18n/global.ts",
     "src/lib/api/http-client.ts",
-    "src/lib/env/server-env.ts",
-    "src/lib/hooks/use-zod-form.ts",
-    "src/lib/hooks/use-validation-message.ts"
+    "src/lib/env/server-env.ts"
   ],
   "ignoreIssues": {
     "src/components/atoms/index.ts": ["exports"],
     "src/lib/utils/url-filter-codecs.ts": ["exports"],
-    "src/i18n/config.ts": ["exports"],
-    "src/components/molecules/index.ts": ["exports"]
+    "src/i18n/config.ts": ["exports"]
   }
 }
