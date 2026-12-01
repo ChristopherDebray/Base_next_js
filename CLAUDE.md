@@ -31,6 +31,8 @@ Ce projet suit les principes du **Software Craftsmanship** : code propre, testé
 | Qualité      | ESLint 9, Prettier (+ plugin Tailwind), knip                                                         |
 | Gestionnaire | pnpm                                                                                                 |
 
+En cas de doute sur une API Next.js, consulter `node_modules/next/dist/docs/` (correspond à la version installée).
+
 Dépendance non listée ici = à justifier avant ajout. **Faire à la main avec le HTML/CSS natif quand c'est raisonnable** (modal, select, checkbox, tooltip simple, onglets) ; n'ajouter une lib que pour les composants vraiment complexes (combobox, menu déroulant à navigation clavier, date picker, éditeur riche) : alors Base UI ou React Aria. Avant d'installer une lib, vérifier qu'une brique existante ne couvre pas déjà le besoin.
 
 ---
@@ -219,7 +221,7 @@ pnpm test:coverage
 - Toute donnée externe (API, formulaire, stockage) est validée par un **schéma zod** ; le type est dérivé du schéma, jamais dupliqué à la main.
 - **Noms de variables explicites** — interdit d'utiliser des variables à 1-2 lettres (`s`, `e`, `c`…). Utiliser `statusKey`, `event`, `config`… Les `i` / `k` de boucle dans un contexte mathématique évident sont tolérés.
 - **i18n obligatoire** — aucune chaîne en dur dans les composants ou hooks. Tout texte affiché passe par `useTranslations` / `getTranslations`. Une nouvelle clé s'ajoute **dans `fr` et `en`** (le test de parité échoue sinon). Namespaces = fichiers de `locales/<lang>/` déclarés dans `index.ts`. Les clés sont typées via `src/i18n/global.ts`.
-- **Placeholder obligatoire** — ne jamais écrire `"—"` en dur :
+- **Placeholder obligatoire** — ne jamais écrire le caractère en dur :
   - `PLACEHOLDER`, `orPlaceholder(value)` — `@/lib/utils/placeholder` (contextes non-JSX : attributs, chaînes)
   - `<Placeholder />`, `<ValueOrPlaceholder value={...}>` — `@/components/atoms` (JSX)
 - **Dates : toujours `ensureUtc(date)`** (`@/lib/utils/date-format`). Un backend peut sérialiser des datetimes UTC sans suffixe `Z` ; `new Date(someApiDate)` les lit alors en heure locale → décalage silencieux. Interdit : `new Date(someApiDate)` direct, ou réimplémenter le hack `+ "Z"`. Utiliser `formatDate` / `formatDateOnly`, ou `new Date(ensureUtc(someApiDate))`.
@@ -265,7 +267,7 @@ pnpm test:coverage
 | En-têtes de sécurité / sonde                              | `securityHeaders` — `@/lib/config/security-headers` ; `GET /health`                                                                                                                                                                                                                                                                     |
 | Provider i18n                                             | `IntlProvider` — `@/lib/providers/intl-provider`                                                                                                                                                                                                                                                                                        |
 
-Une nouvelle brique réutilisable ajoutée au projet → l'ajouter à ce tableau dans la même PR.
+Une nouvelle brique réutilisable ajoutée au projet → l'ajouter à ce tableau, aux tableaux du README et à la page `/showcase`, dans la même PR.
 
 ---
 

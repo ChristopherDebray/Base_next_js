@@ -15,6 +15,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Sinon `next dev` génère un AGENTS.md qui fait lire la doc Next à chaque tâche.
+  agentRules: false,
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
 };
 
