@@ -55,5 +55,5 @@ En cas d'échec, verdict ❌ et liste des bloquants (fichier + erreur).
 
 - Ne jamais pousser si un check échoue.
 - Les corrections automatiques (`lint:fix`, `format`) ne s'appliquent qu'avec accord de l'utilisateur.
-- Ne jamais pousser directement sur `main` ou `develop`.
+- Ne jamais pousser directement sur `main`.
 - Ne jamais utiliser `--no-verify`.

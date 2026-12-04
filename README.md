@@ -97,16 +97,16 @@ docker run --rm -p 3000:3000 app     # sonde : GET /health
 
 ## CI/CD
 
-| Workflow / job      | Vérifie                                                                      | Déclenchement                    |
-| ------------------- | ---------------------------------------------------------------------------- | -------------------------------- |
-| CI · `quality`      | Lint, format, types                                                          | push et PR sur `main`, `develop` |
-| CI · `architecture` | Code mort (knip)                                                             | idem                             |
-| CI · `test`         | Tests                                                                        | idem                             |
-| CI · `build`        | Build Next.js                                                                | idem                             |
-| CI · `docker`       | Construction de l'image                                                      | idem                             |
-| CI · `security`     | Audit des dépendances de prod, secrets (gitleaks), dépendances ajoutées (PR) | idem                             |
-| CodeQL              | Analyse statique de sécurité                                                 | push, PR, chaque lundi           |
-| Dependabot          | Mises à jour npm et GitHub Actions                                           | chaque semaine                   |
+| Workflow / job      | Vérifie                                                                      | Déclenchement          |
+| ------------------- | ---------------------------------------------------------------------------- | ---------------------- |
+| CI · `quality`      | Lint, format, types                                                          | push et PR sur `main`  |
+| CI · `architecture` | Code mort (knip)                                                             | idem                   |
+| CI · `test`         | Tests                                                                        | idem                   |
+| CI · `build`        | Build Next.js                                                                | idem                   |
+| CI · `docker`       | Construction de l'image                                                      | idem                   |
+| CI · `security`     | Audit des dépendances de prod, secrets (gitleaks), dépendances ajoutées (PR) | idem                   |
+| CodeQL              | Analyse statique de sécurité                                                 | push, PR, chaque lundi |
+| Dependabot          | Mises à jour npm et GitHub Actions                                           | chaque semaine         |
 
 Aucun déploiement n'est configuré : à ajouter selon l'hébergeur. Pour bloquer les merges, rendre ces checks obligatoires dans la protection de branche.
 
@@ -238,7 +238,7 @@ Ne créer que les dossiers utiles. Imports internes en relatif.
 
 ## Git
 
-Branches `main` (prod) ← `develop` ← `feature/…`, `fix/…`, `chore/…`, `refactor/…` ; PR obligatoire. Commits en **Conventional Commits** (`feat(scope): description en anglais`). PR en français : Problème / Solution / Implémentation / Recette.
+Une seule branche longue, `main` ; branches courtes `feature/…`, `fix/…`, `chore/…`, `refactor/…` tirées de `main` ; PR obligatoire. Commits en **Conventional Commits** (`feat(scope): description en anglais`). PR en français : Problème / Solution / Implémentation / Recette.
 
 ## Réutiliser la base
 
