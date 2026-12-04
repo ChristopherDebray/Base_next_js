@@ -137,13 +137,12 @@ Structure interne d'une feature : `<feature>-page.tsx` à la racine, puis `compo
 
 ### Branches
 
-Modèle **Git Feature Branching** :
+Modèle **trunk-based** : une seule branche longue.
 
-- `main` — production, protégée
-- `develop` — intégration, base des PRs
-- `feature/<description>`, `fix/<description>`, `chore/<description>`, `refactor/<description>`
+- `main` — production, protégée, base des PRs
+- `feature/<description>`, `fix/<description>`, `chore/<description>`, `refactor/<description>` — branches courtes tirées de `main`
 
-Ne jamais pousser directement sur `main` ni `develop` : branche + PR.
+Ne jamais pousser directement sur `main` : branche + PR.
 
 ### Commits
 
@@ -274,7 +273,7 @@ Une nouvelle brique réutilisable ajoutée au projet → l'ajouter à ce tableau
 ## Ce qu'il ne faut jamais faire
 
 - Commiter des fichiers `.env`, secrets, clés API.
-- Pousser directement sur `main` ou `develop`.
+- Pousser directement sur `main`.
 - Désactiver un test qui échoue sans le corriger.
 - Désactiver ou contourner une règle ESLint d'architecture.
 - Importer vers le haut (atom → molecule…), entre deux features, ou `domain/` depuis `components/` / `lib/`.
